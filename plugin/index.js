@@ -184,7 +184,6 @@ function adbCandidates(configured) {
   if (localAppData) list.push(path.join(localAppData, 'Android', 'Sdk', 'platform-tools', 'adb.exe'))
   list.push(path.join(os.homedir(), 'AppData', 'Local', 'Android', 'Sdk', 'platform-tools', 'adb.exe'))
   list.push('C:\\Android\\platform-tools\\adb.exe')
-  list.push('D:\\DEV\\tools\\android-sdk\\platform-tools\\adb.exe')
   list.push('/usr/local/bin/adb')
   list.push('/usr/bin/adb')
   return list
