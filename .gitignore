@@ -18,6 +18,8 @@ android/.kotlin/
 
 # local scratch: screenshots, adb helpers, probe scripts
 .tools/
+# generated pairing QR (contains the token)
+pairing-qr.png
 
 # project memory / editor / OS noise
 .dsh-project-memory/

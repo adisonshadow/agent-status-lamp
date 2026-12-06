@@ -21,6 +21,7 @@ import z from '@deepseek-ai/schemastery'
 import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
 
 import { pairingUri, qrMatrix, qrSvg } from './qr.js'
+import { matrixToPng } from './png.js'
 
 /** Stable plugin row identity. */
 export const name = 'vibelight-lamp'
@@ -1085,6 +1086,42 @@ export function apply(ctx, config) {
         delivered: result.delivered,
         lanes: lamp.lanes.map((lane) => ({ id: lane.id, state: lane.state })),
       }
+    },
+  }))
+
+  ctx.tools.register(defineTool({
+    name: 'lamp_qr',
+    description: 'Save the LAN pairing QR code as a PNG the phone can scan. Use this when the settings panel with the QR is not visible.',
+    parameters: {
+      path: { type: 'string', description: 'Where to write the PNG; defaults to pairing-qr.png in the current directory.' },
+      scale: { type: 'number', description: 'Pixels per QR module, 4–20 (default 10).' },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          ok: { type: 'boolean' },
+          path: { type: 'string' },
+          url: { type: 'string' },
+          bytes: { type: 'number' },
+          modules: { type: 'number' },
+        },
+      },
+      render: (_args, value) => [{
+        type: 'text',
+        text: 'pairing QR saved: ' + value.path + ' (' + value.modules + 'x' + value.modules + ' modules, ' + value.bytes + ' bytes)',
+      }],
+    },
+    execute(args) {
+      const scale = Math.min(20, Math.max(4, Number(args.scale) || 10))
+      const target = path.resolve(args.path || 'pairing-qr.png')
+      const pairing = lamp.pairing()
+      const { rows } = qrMatrix(pairing.url)
+      const png = matrixToPng(rows, { scale })
+      fs.mkdirSync(path.dirname(target), { recursive: true })
+      fs.writeFileSync(target, png)
+      return { ok: true, path: target, url: pairing.url, bytes: png.length, modules: rows.length }
     },
   }))
 
