@@ -63,6 +63,12 @@ export const Config = z.object({
   pingIntervalMs: z.natural().default(5_000),
   /** Drop a peer after this much silence. */
   idleTimeoutMs: z.natural().default(20_000),
+  /**
+   * While no phone is connected, re-assert `adb reverse` on this interval. The route
+   * disappears when the cable is re-enumerated or the adb server restarts (an overnight
+   * disconnect does exactly that), and the phone cannot reconnect on its own.
+   */
+  usbWatchdogMs: z.natural().default(45_000),
 })
 
 /**
@@ -276,6 +282,8 @@ class Lamp {
     this.server = null
     this.panel = null
     this.pingTimer = null
+    this.usbWatchdog = null
+    this.usbBusy = false
     this.lastDelivery = null
     this.listenError = null
   }
@@ -430,6 +438,7 @@ class Lamp {
     this.startPanel()
     this.pingTimer = setInterval(() => this.tick(), Math.max(1_000, this.config.pingIntervalMs))
     this.pingTimer.unref?.()
+    this.startUsbWatchdog()
   }
 
   /** Keepalive and silence policing. @returns {void} */
@@ -809,10 +818,14 @@ class Lamp {
    * @returns {Promise<{ attempted: boolean, ok: boolean, reason: string, adb: string | null, devices: string[] }>} outcome.
    */
   async setupUsb() {
+    const previous = this.usb?.reason
     this.usb = { attempted: true, ok: false, reason: 'adb-not-found', adb: null, devices: [] }
     const executable = findAdb(this.config.adbPath)
     if (!executable) {
-      this.log.info('adb not found; the LAN pairing path stays available')
+      // the watchdog retries this; log it once per state change, not every tick
+      if (previous !== 'adb-not-found') {
+        this.log.info('adb not found; the LAN pairing path stays available')
+      }
       return this.usb
     }
     this.usb.adb = executable
@@ -846,10 +859,32 @@ class Lamp {
     return this.usb
   }
 
+  /**
+   * Safety net for the USB path: `adb reverse` is per-connection, so a re-enumerated
+   * cable or a restarted adb server silently drops it. While nothing is connected,
+   * re-assert it every [config.usbWatchdogMs].
+   * @returns {void}
+   */
+  startUsbWatchdog() {
+    if (this.usbWatchdog || !this.config.usbWatchdogMs) return
+    this.usbWatchdog = setInterval(() => {
+      if (this.usbBusy || this.activePeer()) return
+      this.usbBusy = true
+      Promise.resolve(this.setupUsb())
+        .catch(() => {})
+        .finally(() => {
+          this.usbBusy = false
+        })
+    }, this.config.usbWatchdogMs)
+    this.usbWatchdog.unref?.()
+  }
+
   /** Release every server and socket. @returns {void} */
   stop() {
     if (this.pingTimer) clearInterval(this.pingTimer)
     this.pingTimer = null
+    if (this.usbWatchdog) clearInterval(this.usbWatchdog)
+    this.usbWatchdog = null
     for (const peer of [...this.peers.values()]) this.dropPeer(peer, 'shutdown')
     try {
       this.server?.close()
