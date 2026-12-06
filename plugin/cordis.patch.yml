@@ -1,0 +1,7 @@
+- insert:
+    - id: vibelight-lamp
+      name: '@local/vibelight-lamp'
+      config:
+        port: 8791
+        panelPort: 8792
+        auto: true

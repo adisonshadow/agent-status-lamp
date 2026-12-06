@@ -1,0 +1,26 @@
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/*.iml
+android/captures/
+android/local.properties
+android/.kotlin/
+
+# packaged artifacts
+*.apk
+*.aab
+*.jar
+*.class
+# ...except the Gradle wrapper jar, which must be committed
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# local scratch: screenshots, adb helpers, probe scripts
+.tools/
+
+# project memory / editor / OS noise
+.dsh-project-memory/
+.DS_Store
+Thumbs.db
+*.log

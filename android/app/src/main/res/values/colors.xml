@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="scrim">#B3000000</color>
+    <color name="card_bg">#F214171A</color>
+    <color name="card_stroke">#26FFFFFF</color>
+    <color name="text_primary">#F2FFFFFF</color>
+    <color name="text_secondary">#99FFFFFF</color>
+    <color name="text_tertiary">#66FFFFFF</color>
+    <color name="pill_bg">#1FFFFFFF</color>
+    <color name="pill_stroke">#3DFFFFFF</color>
+    <color name="accent">#FF4ADE80</color>
+
+    <color name="dot_off">#8A8A8A</color>
+    <color name="dot_connecting">#FFC24B</color>
+    <color name="dot_on">#35E07A</color>
+
+    <color name="launcher_bg">#07130C</color>
+</resources>

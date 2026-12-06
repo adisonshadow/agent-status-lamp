@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="vibelightFlow" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#2fa860"/>
+      <stop offset="0.48" stop-color="#2f74d8"/>
+      <stop offset="1" stop-color="#d2483c"/>
+    </linearGradient>
+  </defs>
+  <rect x="10.5" y="3.5" width="15" height="29" rx="3.6" fill="none" stroke="#8b94a3" stroke-width="1.6"/>
+  <rect x="12.3" y="6.2" width="11.4" height="23.6" rx="2.2" fill="url(#vibelightFlow)"/>
+  <rect x="16" y="4.7" width="4" height="1" rx="0.5" fill="#8b94a3"/>
+</svg>

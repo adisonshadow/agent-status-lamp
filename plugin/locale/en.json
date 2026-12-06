@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tri-color flowing lamp",
+    "description": "Turns the phone screen into a tri-color flowing lamp for Harness: green when the agent is idle, blue while it works, red when your confirmation is needed, plus a vibrate-and-flash when a task finishes. Pair the phone by QR over the LAN or over USB with adb reverse, then let the agent ask you a question while you are away from the keyboard.",
+    "detail": "docs/DETAIL.md"
+  }
+}

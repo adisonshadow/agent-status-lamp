@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">流光</string>
+
+    <string name="settings_title">设备与控制</string>
+    <string name="settings_subtitle">把手机屏幕当灯用</string>
+
+    <string name="conn_disconnected">未连接</string>
+    <string name="conn_connecting">连接中…</string>
+    <string name="conn_usb">USB 已连接</string>
+    <string name="conn_lan">局域网已连接</string>
+    <string name="conn_hint_idle">打开电脑上的 Harness 三色灯插件即可自动连上</string>
+    <string name="conn_hint_connecting">正在尝试 USB 与局域网…</string>
+    <string name="conn_detail_peer">已连上 %1$s</string>
+    <string name="conn_detail_generic">已连上电脑</string>
+
+    <string name="section_pc">已连接的 PC</string>
+    <string name="section_add">添加 PC</string>
+    <string name="section_behavior">任务结束时的提醒</string>
+
+    <string name="add_scan">扫码添加</string>
+    <string name="add_usb">USB 直连</string>
+    <string name="add_manual">手动输入</string>
+
+    <string name="opt_flash">绿色闪烁</string>
+    <string name="opt_vibrate">震动一下</string>
+
+    <string name="section_theme">主题</string>
+    <string name="theme_flow">液体流光</string>
+    <string name="theme_lamp">拟态圆灯</string>
+
+    <string name="section_look">流光</string>
+    <string name="look_highlight">亮色</string>
+    <string name="look_brightness">亮度</string>
+    <string name="look_saturation">饱和度</string>
+    <string name="look_auto">自动</string>
+
+    <string name="usb_row_title">USB 直连</string>
+    <string name="usb_row_desc">数据线插入 PC 后自动连接，无需配对</string>
+    <string name="usb_toggle">启用 USB 直连</string>
+
+    <string name="empty_pc">还没有配对过 PC。用数据线连上电脑选「USB 直连」，或用「扫码添加」扫描电脑上插件显示的二维码。</string>
+
+    <string name="manual_title">手动添加 PC</string>
+    <string name="manual_hint_host">电脑 IP，例如 192.168.3.18</string>
+    <string name="manual_hint_port">端口（默认 8791）</string>
+    <string name="manual_hint_token">配对令牌（可选，USB 连接不需要）</string>
+    <string name="action_add">添加</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+
+    <string name="scan_title">扫描配对二维码</string>
+    <string name="scan_hint">对准电脑屏幕上 DeepSeek Harness 插件显示的三色灯二维码</string>
+    <string name="scan_permission">需要相机权限才能扫码</string>
+    <string name="scan_grant">授予权限</string>
+
+    <string name="status_keep_on">屏幕常亮已开启</string>
+    <string name="paired_ok">已添加 %1$s</string>
+    <string name="bad_qr">这个二维码不是三色灯配对码</string>
+
+    <string name="ask_confirm">需要你确认</string>
+    <string name="dismiss">忽略</string>
+</resources>

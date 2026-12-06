@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "三色流光灯",
+    "description": "把手机屏幕变成三色流光灯，随 Harness 工作状态变色：空闲绿色、工作蓝色、需要确认时亮红灯；任务完成时手机会振动并闪屏。扫码走局域网或用 USB 加 adb reverse 即可配对，之后 Agent 也能在你离开键盘时向手机提问。",
+    "detail": "docs/DETAIL.md"
+  }
+}
