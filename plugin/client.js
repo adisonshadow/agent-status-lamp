@@ -124,16 +124,27 @@ window.__ModuleLoader__.load({
       const [nonce, setNonce] = React.useState(0)
       React.useEffect(() => {
         let alive = true
-        const host = (window.location && window.location.hostname) || '127.0.0.1'
-        const base = 'http://' + host + ':' + PANEL_PORT
+        // The feed is loopback-only. Browsers resolve "localhost" to ::1 first, while a
+        // 127.0.0.1-only listener refuses that, so try the IPv4 literal first and then
+        // the alternatives.
+        const pageHost = (window.location && window.location.hostname) || '127.0.0.1'
+        const bases = []
+        for (const host of ['127.0.0.1', pageHost, '[::1]']) {
+          if (!host) continue
+          const base = 'http://' + host + ':' + PANEL_PORT
+          if (!bases.includes(base)) bases.push(base)
+        }
+        let current = 0
         const tick = async () => {
           try {
-            const response = await fetch(base + '/v1/panel', { cache: 'no-store' })
+            const response = await fetch(bases[current] + '/v1/panel', { cache: 'no-store' })
             if (!response.ok) throw new Error('HTTP ' + response.status)
             const snapshot = await response.json()
             if (alive) setView({ snapshot, error: '' })
           } catch (error) {
             if (!alive) return
+            // move on to the next candidate address for the following attempt
+            current = (current + 1) % bases.length
             setView((previous) => ({
               snapshot: previous.snapshot,
               error: String((error && error.message) || error),

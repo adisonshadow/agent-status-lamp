@@ -282,6 +282,7 @@ class Lamp {
     this.usb = { attempted: false, ok: false, reason: 'not-attempted', adb: null, devices: [] }
     this.server = null
     this.panel = null
+    this.panelV6 = null
     this.pingTimer = null
     this.usbWatchdog = null
     this.usbBusy = false
@@ -734,7 +735,7 @@ class Lamp {
    */
   startPanel() {
     const port = this.config.panelPort
-    this.panel = http.createServer((request, response) => {
+    const handler = (request, response) => {
       const origin = request.headers.origin ?? '*'
       const headers = {
         'access-control-allow-origin': origin,
@@ -757,7 +758,8 @@ class Lamp {
       const body = pathname === '/v1/health' ? { ok: true } : this.snapshot({ matrix: true })
       response.writeHead(200, headers)
       response.end(JSON.stringify(body))
-    })
+    }
+    this.panel = http.createServer(handler)
     this.panel.on('error', (error) => {
       this.log.warn('panel feed on 127.0.0.1:' + port + ' unavailable: ' + (error?.message ?? error))
     })
@@ -767,6 +769,17 @@ class Lamp {
       })
     } catch (error) {
       this.log.warn('cannot serve the panel feed: ' + (error?.message ?? error))
+    }
+    // Browsers resolve "localhost" to ::1 first. Listen there as well, so the page works
+    // whichever loopback family it picks; both listeners stay off the network.
+    try {
+      this.panelV6 = http.createServer(handler)
+      this.panelV6.on('error', () => {
+        // IPv6 loopback is not always available; the IPv4 listener is enough then.
+      })
+      this.panelV6.listen(port, '::1')
+    } catch {
+      // ignore: the IPv4 listener still serves the panel
     }
   }
 
@@ -897,8 +910,14 @@ class Lamp {
     } catch {
       // ignore
     }
+    try {
+      this.panelV6?.close()
+    } catch {
+      // ignore
+    }
     this.server = null
     this.panel = null
+    this.panelV6 = null
   }
 }
 
