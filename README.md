@@ -7,6 +7,10 @@
 > Android app + DeepSeek Harness 插件，让 AI 的工作状态在桌面上"看得见"。
 > 命名：中文 **Agent状态灯**，英文 **Agent Status Lamp**，仓库 `agent-status-lamp`。
 
+| 液体流光（多任务分屏） | 拟态圆灯（待机） | 拟态圆灯（工作） |
+| --- | --- | --- |
+| ![flow](docs/screenshots/flow-multitask.png) | ![lamp idle](docs/screenshots/lamp-green.png) | ![lamp working](docs/screenshots/lamp-working.png) |
+
 两个部分：
 
 | 目录 | 内容 |
